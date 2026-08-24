@@ -1,31 +1,7 @@
 """Solve a small convex QP; do not treat solver status as optimality.
 
-What problem is being solved?
-    Minimise a strictly convex quadratic with linear inequalities and verify
-    KKT residuals independently of the solver message.
-
-What assumptions are required?
-    Q SPD, Gx <= h, x >= 0, SLSQP.
-
-Why was this method chosen?
-    The KKT system is small enough to assemble by hand. That is the check.
-
-What alternative method could have been used?
-    An active-set QP solver, or CVXPY. Different codes, same KKT object.
-
-What can go wrong?
-    Trusting status. Not recomputing the objective. Dropping slackness.
-
-How is correctness independently checked?
-    Objective from x. Feasibility of Gx-h and x. Stationarity with
-    independently recovered multipliers.
-
-What can legitimately be concluded?
-    On this instance the returned x is feasible and approximately stationary.
-
-What cannot be concluded?
-    Global behaviour of SLSQP, or nonconvex QPs.
-"""
+Minimise a strictly convex quadratic with linear inequalities and verify KKT residuals
+independently of the solver message."""
 
 from __future__ import annotations
 

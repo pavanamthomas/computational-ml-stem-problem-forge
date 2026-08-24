@@ -1,34 +1,7 @@
 """Imbalanced classification metrics and asymmetric cost.
 
-What problem is being solved?
-    Exhibit that accuracy and ROC-AUC can look acceptable at 2% prevalence
-    while recall, PR-AUC, and expected FN-heavy cost do not.
-
-What assumptions are required?
-    A logistic DGP with prevalence near 2%. Costs are stated, not estimated.
-    In-sample scores illustrate metric geometry.
-
-Why was this method chosen?
-    sklearn.metrics is the common reporting stack. The majority classifier is
-    the hard baseline that accuracy must beat.
-
-What alternative method could have been used?
-    Proper scoring rules only, or a full decision-curve analysis. Different
-    objects.
-
-What can go wrong?
-    Threshold 0.5 under FN cost 50. Quoting accuracy. Treating ROC-AUC as PR-AUC.
-
-How is correctness independently checked?
-    Algebraic majority identities, and a four-row confusion-matrix fixture
-    computed without sklearn.
-
-What can legitimately be concluded?
-    On this DGP, accuracy is not a sufficient summary. Majority recall is 0.
-
-What cannot be concluded?
-    A deployment threshold for a real screening programme.
-"""
+Exhibit that accuracy and ROC-AUC can look acceptable at 2% prevalence while recall, PR-
+AUC, and expected FN-heavy cost do not."""
 
 from __future__ import annotations
 

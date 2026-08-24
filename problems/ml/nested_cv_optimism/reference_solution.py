@@ -1,35 +1,7 @@
 """Inner CV versus nested outer CV.
 
-What problem is being solved?
-    Show that the best inner-CV score after a hyperparameter search overstates
-    accuracy on new rows when p is comparable to n and most features are noise.
-
-What assumptions are required?
-    iid rows, logistic DGP with two weak signal coordinates, a fixed C grid,
-    accuracy as the score.
-
-Why was this method chosen?
-    GridSearchCV.best_score_ is the number that is commonly quoted. Nested CV
-    is the standard correction for that quote.
-
-What alternative method could have been used?
-    A held-out test set after a single inner search, or the Tibshirani–Tibshirani
-    bias correction. Those are different estimators.
-
-What can go wrong?
-    Scaling before splitting; reporting inner CV; treating selected C as a score.
-
-How is correctness independently checked?
-    A handwritten nested loop that never reads GridSearchCV.best_score_.
-
-What can legitimately be concluded?
-    On this DGP, inner best accuracy is optimistic relative to nested outer
-    accuracy.
-
-What cannot be concluded?
-    The magnitude of optimism in an observational study, or that nested CV
-    yields an unbiased estimator in general.
-"""
+Show that the best inner-CV score after a hyperparameter search overstates accuracy on
+new rows when p is comparable to n and most features are noise."""
 
 from __future__ import annotations
 

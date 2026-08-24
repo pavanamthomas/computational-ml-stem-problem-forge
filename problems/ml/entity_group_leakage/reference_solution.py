@@ -1,39 +1,10 @@
 """Entity-intercept DGP and naive vs grouped CV.
 
-What problem is being solved?
-    Quantify how much naive KFold overstates accuracy when a strong entity
-    intercept is encoded as a feature and the same entities appear in train
-    and test.
+Quantify how much naive KFold overstates accuracy when a strong entity intercept is
+encoded as a feature and the same entities appear in train and test.
 
-What assumptions are required?
-    Logistic random intercepts, repeated rows per entity, OneHot with unknown
-    categories ignored, no temporal dependence.
-
-Why was this method chosen?
-    Logistic regression on entity dummies is the finite-sample analogue of
-    estimating entity intercepts. The leakage is then a split property, not a
-    tree-memorisation curiosity.
-
-What alternative method could have been used?
-    Target encoding, mixed-effects prediction, or a tree on raw entity IDs.
-    Those leak by related mechanisms; they are not this DGP's reference.
-
-What can go wrong?
-    Fitting the encoder on all rows before splitting reintroduces leakage
-    under GroupKFold. Reporting accuracy without the sentinel hides the cause.
-
-How is correctness independently checked?
-    ``independent_verifier.py`` rebuilds folds from sorted entity ids and
-    counts correct classifications by hand.
-
-What can legitimately be concluded?
-    On this DGP, naive KFold accuracy is not an estimate of performance on
-    new entities.
-
-What cannot be concluded?
-    That grouping is always required, or that entity features are illegitimate
-    when the deployment unit is the same closed set of entities.
-"""
+``independent_verifier.py`` rebuilds folds from sorted entity ids and counts correct
+classifications by hand."""
 
 from __future__ import annotations
 

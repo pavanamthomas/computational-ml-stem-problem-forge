@@ -1,31 +1,7 @@
 """Naive normal equations versus QR on a Hilbert-like design.
 
-What problem is being solved?
-    Show that (X'X)^{-1}X'y can return finite, ordinary-looking coefficients
-    while losing residual accuracy relative to QR/lstsq.
-
-What assumptions are required?
-    Hilbert-like columns, float64, a tiny y perturbation.
-
-Why was this method chosen?
-    Hilbert matrices are the classic ill-conditioned least-squares example.
-    The residual and the normal-equation residual are the checks.
-
-What alternative method could have been used?
-    SVD (used as GT3), or a regularised inverse (a different estimand).
-
-What can go wrong?
-    Trusting finite β. Forming the Gram matrix. Ignoring ||X'Xβ - X'y||.
-
-How is correctness independently checked?
-    SVD/lstsq residual. Condition number of X'X.
-
-What can legitimately be concluded?
-    On this design the naive inverse is a worse residual minimiser than QR.
-
-What cannot be concluded?
-    That inv(X'X) is always unusable, or that QR recovers a causal slope.
-"""
+Show that (X'X)^{-1}X'y can return finite, ordinary-looking coefficients while losing
+residual accuracy relative to QR/lstsq."""
 
 from __future__ import annotations
 

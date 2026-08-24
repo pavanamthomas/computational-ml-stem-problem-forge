@@ -1,31 +1,7 @@
 """Two scoring rules: discrimination versus calibration.
 
-What problem is being solved?
-    Construct two scores on one DGP such that B ranks better and A is better
-    calibrated, so AUC and ECE disagree on 'which model is better'.
-
-What assumptions are required?
-    Bernoulli labels given a logistic probability. ECE with equal-width bins.
-
-Why was this method chosen?
-    The conflict is the object. A single scalar 'model quality' would hide it.
-
-What alternative method could have been used?
-    Brier decomposition, or reliability diagrams with quantile bins.
-
-What can go wrong?
-    Reporting only AUC. Using one bin. Isotonic-calibrating B and still
-    calling it overconfident.
-
-How is correctness independently checked?
-    ECE recomputed from bin counts. AUC via Mann-Whitney U.
-
-What can legitimately be concluded?
-    On this DGP, higher AUC is not better ECE.
-
-What cannot be concluded?
-    Which score a decision maker should use without a loss function.
-"""
+Construct two scores on one DGP such that B ranks better and A is better calibrated, so
+AUC and ECE disagree on 'which model is better'."""
 
 from __future__ import annotations
 

@@ -1,34 +1,7 @@
 """Lagged versus future-including rolling means.
 
-What problem is being solved?
-    Measure how much a rolling statistic that includes time t or t+1 inflates
-    out-of-time R² for predicting y[t] when only s < t is permitted.
-
-What assumptions are required?
-    Causal AR(1), Gaussian innovations, a single chronological train/test cut.
-
-Why was this method chosen?
-    A linear model on one feature makes the R² gap a statement about the
-    feature, not about a flexible learner memorising time.
-
-What alternative method could have been used?
-    Expanding-window CV, or an explicit state-space filter. Those change the
-    estimand.
-
-What can go wrong?
-    ``rolling(..., center=True)``, ``shift(-1)``, or shuffling before the split.
-
-How is correctness independently checked?
-    A NumPy loop rebuilds the lagged mean. A timestamp sentinel counts
-    future sources without using R².
-
-What can legitimately be concluded?
-    On this DGP, the leaked feature's OOS R² is not forecast skill.
-
-What cannot be concluded?
-    That every rolling mean in production is leaked. The permitted information
-    set has to be named first.
-"""
+Measure how much a rolling statistic that includes time t or t+1 inflates out-of-time R²
+for predicting y[t] when only s < t is permitted."""
 
 from __future__ import annotations
 

@@ -1,33 +1,7 @@
 """Correct nested grouped CV used as the audit reference.
 
-What problem is being solved?
-    Produce a reference nested-grouped score and a protocol against which
-    candidate YAML answers are diagnosed at the earliest failed stage.
-
-What assumptions are required?
-    Random intercepts, GroupKFold, scaling inside the pipeline, nested outer
-    accuracy as the reported number.
-
-Why was this method chosen?
-    The mistakes are the ones that survive a 'the number looks reasonable'
-    review. Stage order is part of the specification.
-
-What alternative method could have been used?
-    A rubric with weighted error codes. That would hide which failure is first.
-
-What can go wrong?
-    Scoring only claimed_score. Reordering stages ad hoc.
-
-How is correctness independently checked?
-    Manual grouped folds. The shipped candidates have known earliest failures.
-
-What can legitimately be concluded?
-    On this DGP the three candidates fail at split, scaling, and inner-CV
-    reporting respectively.
-
-What cannot be concluded?
-    That an audit of free-form Python would catch every leak.
-"""
+Produce a reference nested-grouped score and a protocol against which candidate YAML
+answers are diagnosed at the earliest failed stage."""
 
 from __future__ import annotations
 

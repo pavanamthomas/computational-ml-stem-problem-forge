@@ -1,32 +1,7 @@
 """Monte Carlo coverage of a Student-t mean interval.
 
-What problem is being solved?
-    Estimate the repeated-sampling coverage of the 95% t-interval for a Normal
-    mean, and judge the estimate by its Monte Carlo SE.
-
-What assumptions are required?
-    iid N(0,1), n=30, R=2000, two-sided t interval.
-
-Why was this method chosen?
-    Coverage is a Monte Carlo functional. Exact equality to 0.95 is the wrong
-    null.
-
-What alternative method could have been used?
-    A z-interval, or a bootstrap percentile interval. Different objects.
-
-What can go wrong?
-    Declaring failure because phat=0.946. Interpreting one interval as a
-    posterior probability.
-
-How is correctness independently checked?
-    A loop with t.ppf. The SE bound |phat-0.95| <= 5 * sqrt(p(1-p)/R).
-
-What can legitimately be concluded?
-    Under this DGP the simulated coverage is consistent with 95% within MC error.
-
-What cannot be concluded?
-    Coverage under a skewed parent, or for a single realised interval.
-"""
+Estimate the repeated-sampling coverage of the 95% t-interval for a Normal mean, and
+judge the estimate by its Monte Carlo SE."""
 
 from __future__ import annotations
 

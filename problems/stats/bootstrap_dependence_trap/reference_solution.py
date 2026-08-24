@@ -1,32 +1,7 @@
 """iid versus cluster bootstrap of a mean under a random intercept.
 
-What problem is being solved?
-    Show that resampling rows as if they were iid understates the variance of
-    the grand mean when a cluster intercept is present.
-
-What assumptions are required?
-    iid clusters, iid rows given intercept. Estimand is E[Y].
-
-Why was this method chosen?
-    The mean is a linear functional, so an analytic cluster-robust variance
-    exists as GT3.
-
-What alternative method could have been used?
-    A pairs cluster bootstrap of a slope, or a block bootstrap for time series.
-    Those are different dependence models.
-
-What can go wrong?
-    Quoting the iid SE. Treating cluster bootstrap as a generic 'robust SE'.
-
-How is correctness independently checked?
-    Analytic CRVE for the mean. A ratio lower bound.
-
-What can legitimately be concluded?
-    On this DGP the iid bootstrap variance is too small.
-
-What cannot be concluded?
-    Coverage of a bootstrap percentile interval, or validity for serial dependence.
-"""
+Show that resampling rows as if they were iid understates the variance of the grand mean
+when a cluster intercept is present."""
 
 from __future__ import annotations
 

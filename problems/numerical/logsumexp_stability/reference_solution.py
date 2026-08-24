@@ -1,29 +1,6 @@
 """Stable log-sum-exp by max subtraction.
 
-What problem is being solved?
-    Evaluate log(sum(exp(x))) for vectors that overflow the naive formula.
-
-What assumptions are required?
-    float64. The reduction is a scalar log-sum-exp.
-
-Why was this method chosen?
-    Max subtraction is the standard stable reduction. It is not a clip.
-
-What alternative method could have been used?
-    scipy.special.logsumexp (used as GT3, not as the reference formula).
-
-What can go wrong?
-    Naive sum-exp. Subtracting the min. Overflow interpreted as a DGP issue.
-
-How is correctness independently checked?
-    Translation identity, SciPy, and a documented non-finite naive value.
-
-What can legitimately be concluded?
-    On this vector the naive formula is non-finite and the stable value is not.
-
-What cannot be concluded?
-    Behaviour of other reductions (log1p, hypot) or of GPU float32 kernels.
-"""
+Evaluate log(sum(exp(x))) for vectors that overflow the naive formula."""
 
 from __future__ import annotations
 

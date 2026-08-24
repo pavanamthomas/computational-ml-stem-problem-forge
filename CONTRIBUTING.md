@@ -7,7 +7,7 @@ a failed specification, or a tighter ground-truth check.
 2. If the claim is numerical, add a test that fails on `main` before the change
    and passes after.
 3. Keep commits narrow. Do not bundle formatting with a scientific change.
-4. Do not add generator comments, co-author trailers, or editor metadata.
+4. Comment invariants and failure risks, not obvious syntax.
 
 Authoring a problem: `docs/problem_authoring_standard.md`.  
 Ground truth: `docs/ground_truth_protocol.md`.  

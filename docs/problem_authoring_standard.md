@@ -1,8 +1,7 @@
-# Problem authoring standard
+# Problem authoring
 
-A problem is a laboratory, not a quiz item. It has a named estimand, a named
-DGP or identity, a reference solver, an independent verifier, and tests that
-fail when the wrong procedure is used.
+A problem is a named estimand, a named DGP, a reference solver, an independent
+verifier, and tests that fail when the wrong procedure is used.
 
 ## Directory
 
@@ -19,45 +18,32 @@ problems/<domain>/<problem_id>/
   candidate_solutions/   # optional except for audit problems
 ```
 
-`problem.yaml` is validated strictly by `problemforge.schema.ProblemSpec`.
-Extra keys are forbidden. Ground-truth units must be exactly GT1, GT2, GT3
-in that order, with kinds `numerical`, `invariant`, and
-`independent_check` or `protocol`.
+`problem.yaml` is validated by `problemforge.schema.ProblemSpec`. Extra keys
+are forbidden. Ground-truth units must be exactly GT1, GT2, GT3 in that
+order, with kinds `numerical`, `invariant`, and `independent_check` or
+`protocol`.
 
-## The eight questions
-
-`README.md` and the reference module docstring answer, in this order:
-
-1. What problem is being solved?
-2. What assumptions are required?
-3. Why was this method chosen?
-4. What alternative method could have been used?
-5. What can go wrong?
-6. How is correctness independently checked?
-7. What can legitimately be concluded?
-8. What cannot be concluded?
-
-Name the estimand. Name the DGP. Name what is not identified.
+The problem README states the estimand, the DGP, and what is not identified.
+Source comments explain invariants and failure risks, not a questionnaire.
 
 ## Independence
 
 `independent_verifier.py` must not be a copy of `reference_solution.py`.
-GT3 is a different code path: a different splitter construction, a
-closed-form identity, a different solver, or a different reduction. Sharing
-the DGP formula is allowed; sharing the solver is not.
+GT3 is a different code path: a different splitter, a closed-form identity,
+a different solver, or a different reduction. Sharing the DGP formula is
+allowed; sharing the solver is not.
 
 ## Difficulty
 
 `L1`–`L4` are computational intensity and subtlety, not a grade. Flagship
 cases in this corpus are labelled `EXPERT` or `ADVERSARIAL`.
 
-## What is forbidden
+## Forbidden
 
 - Placeholder TODOs in shipped solvers.
 - Hard-coded numerical answers that should be computed.
 - Treating simulated draws as empirical.
 - Causal language for a predictive metric.
-- Marketing adjectives in the problem statement.
 
-The registry discovers `problem.yaml` recursively. Adding another problem
-does not require a hand-maintained index.
+The registry discovers `problem.yaml` recursively. Adding a problem does not
+require a hand-maintained index.

@@ -1,35 +1,8 @@
 """Legitimate AUC versus a leaked but plausible score.
 
-What problem is being solved?
-    Produce a wrong AUC in the 0.85–0.95 band via label contamination, and
-    show that a feature-permutation sentinel detects it while a legitimate
-    logistic fit on X does not look like that number.
-
-What assumptions are required?
-    Permitted features are X. Evaluation labels are not a feature.
-
-Why was this method chosen?
-    A convex combination of a weak logit and y, plus noise, looks like a
-    strong ranker without being exactly equal to y.
-
-What alternative method could have been used?
-    Target leakage through a test-set scaler, or row duplication. Different
-    contamination channels.
-
-What can go wrong?
-    Reporting the leaked AUC. Running the sentinel by permuting y.
-
-How is correctness independently checked?
-    Permute X; leaked AUC stays high. Residualise leaked scores on X; leftover
-    correlation with y is large.
-
-What can legitimately be concluded?
-    On this DGP a 0.9 AUC is achievable by contamination and is not the
-    legitimate-feature AUC.
-
-What cannot be concluded?
-    That every high AUC in the wild is leaked.
-"""
+Produce a wrong AUC in the 0.85–0.95 band via label contamination, and show that a
+feature-permutation sentinel detects it while a legitimate logistic fit on X does not
+look like that number."""
 
 from __future__ import annotations
 
