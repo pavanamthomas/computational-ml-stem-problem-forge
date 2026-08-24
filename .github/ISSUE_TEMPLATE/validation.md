@@ -1,12 +1,12 @@
 ---
-name: Validation gap
-about: A property that should be checked, or a check that is too weak
-title: "[validation] "
+name: Verifier gap
+about: An independent check that is too close to the reference path
+title: "[check] "
 labels: ["validation"]
 ---
 
-## Claim that is insufficiently checked
+## Claim that is insufficiently independent
 
-## DGP or identity that would expose the gap
+## Plausible wrong answer that should still fail
 
-## Proposed check
+## Proposed third code path

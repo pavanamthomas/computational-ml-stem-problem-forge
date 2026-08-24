@@ -1,14 +1,14 @@
 ---
-name: Correction
-about: A documented failure and the correction that follows from it
+name: Protocol correction
+about: A no-op verifier, a fold-construction mismatch, or a tolerance that hid error
 title: "[correction] "
 labels: ["correction"]
 ---
 
-## What failed
+## What the verifier accepted that it should not have
 
-## Diagnostic or counterexample
+## Independent object that exposes it
 
-## Correction (estimator, specification, or interpretation)
+## Correction to GT unit or protocol note
 
-## What remains unknown
+## What remains a DGP-level method check

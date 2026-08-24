@@ -1,6 +1,6 @@
 # Roadmap
 
-Current as of August 2026.
+Verification and problem-authoring limits remaining after the Monte Carlo GT3 and nested-CV protocol notes (August 2026).
 
 ## In scope now
 

@@ -1,14 +1,14 @@
 ---
-name: Limitation
-about: Record a bound on what this laboratory identifies or computes
-title: "[limitation] "
+name: Ground-truth bound
+about: A verification claim that copying the reference solver would still satisfy
+title: "[bound] "
 labels: ["limitation"]
 ---
 
-## What is limited
+## Object that is not independently verified
 
-## Why this is a bound rather than a bug
+## Why GT2/GT3 would currently pass a copied solver
 
-## What would be required to go further
+## Problem id and unit (GT1 / GT2 / GT3)
 
-## Related tests or notes
+## What a green `problemforge validate` does not license

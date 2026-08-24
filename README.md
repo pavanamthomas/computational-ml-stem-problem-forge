@@ -2,15 +2,13 @@
 
 [![CI](https://github.com/pavanamthomas/computational-ml-stem-problem-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/pavanamthomas/computational-ml-stem-problem-forge/actions)
 
-A laboratory for original computationally intensive ML, statistical, and STEM
-problems: unambiguous formalization, a Python reference, an independent
-verifier, detection of subtly wrong but numerically plausible answers,
-reproducible ground truth, and audit of candidate solutions.
+Twelve computationally intensive ML, statistical, and STEM problems.
+Each one has an unambiguous formalization, a Python reference, an independent
+verifier, and at least one numerically plausible wrong answer.
 
-This is working notes for quantitative review of computational arguments,
-not a product, not a question bank, and not a claim of empirical discovery.
+Not a product, not a question bank, and not a claim of empirical discovery.
 
-Author: Dr. Pavanam Thomas ([GitHub](https://github.com/pavanamthomas), thomaspavanam@gmail.com).
+Dr. Pavanam Thomas · [pavanamthomas](https://github.com/pavanamthomas) · thomaspavanam@gmail.com
 
 The distinctive claim is independent verification: a reference solution is not accepted merely because it runs. Each problem states an object, a second calculation of a different invariant, and a third code path. Copying the reference module is not verification.
 

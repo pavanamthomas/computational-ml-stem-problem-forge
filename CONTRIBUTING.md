@@ -1,16 +1,10 @@
-# Working on this laboratory
+# Contributing to the problem forge
 
-This is a personal research repository. The useful unit of work is a limitation,
-a failed specification, or a tighter ground-truth check.
+Useful work is a third code path that would still catch a plausible wrong answer after the reference solver is copied.
 
-1. Open or update a GitHub issue. Name the estimand, the DGP, and the mismatch.
-2. If the claim is numerical, add a test that fails on `main` before the change
-   and passes after.
-3. Keep commits narrow. Do not bundle formatting with a scientific change.
-4. Comment invariants and failure risks, not obvious syntax.
+1. Open an issue naming the object, the independent check, and the mismatch.
+2. Add a failing test before a numerical change.
+3. Keep commits to one problem or one protocol clause.
+4. Comment the independent invariant, not obvious NumPy.
 
-Authoring a problem: `docs/problem_authoring_standard.md`.  
-Ground truth: `docs/ground_truth_protocol.md`.  
-Recorded failures: `docs/failures_and_corrections.md`.  
-Queue and bounds: `ROADMAP.md` and GitHub Issues.  
-Checks: `python -m pytest` and `.github/workflows/ci.yml`.
+Authoring: `docs/problem_authoring_standard.md`. Ground truth: `docs/ground_truth_protocol.md`. Failures: `docs/failures_and_corrections.md`. Bounds: `ROADMAP.md`. Checks: `pytest` and `problemforge validate all`.
