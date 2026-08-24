@@ -26,6 +26,14 @@ def test_runner_ok() -> None:
     assert run_problem("stats/monte_carlo_ci_coverage").ok
 
 
+def test_gt3_compares_manual_interval_with_scipy_t_interval() -> None:
+    mods = load_problem_modules("stats/monte_carlo_ci_coverage")
+    ver = mods.verifier.verify(seed=DEFAULT_SEED)
+    assert ver["gt3_passed"] is True
+    assert ver["gt3"]["manual_hits"] == ver["gt3"]["interval_hits"]
+    assert ver["gt1"] == ver["gt3"]["manual_hits"] / 2000
+
+
 def test_se_policy_boundaries() -> None:
     policy = {"kind": "monte_carlo_se", "se_mult": 5.0}
     se = 0.01
