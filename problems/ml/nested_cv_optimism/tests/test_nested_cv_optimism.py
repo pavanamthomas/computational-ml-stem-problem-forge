@@ -11,6 +11,13 @@ def test_optimism_positive_and_C_is_not_a_score() -> None:
     assert out["gt1"] > 0.0
     assert out["gt2"]["selected_C"] in [0.02, 0.1, 1.0, 50.0]
     assert out["diagnostics"]["inner_best_score"] > out["diagnostics"]["nested_outer_score"]
+    assert abs(out["gt2"]["selected_C"] - out["diagnostics"]["inner_best_score"]) > 1e-12
+    ver = mods.verifier.verify(seed=DEFAULT_SEED)
+    assert ver["gt1"] > 0.0
+    assert ver["gt2"]["C_differs_from_inner_score"] is True
+    assert ver["gt2_passed"] is True
+    # Magnitudes may differ; both paths must remain optimistic.
+    assert abs(out["gt1"] - ver["gt1"]) < 0.10
 
 
 def test_seed_regenerates_gt1() -> None:

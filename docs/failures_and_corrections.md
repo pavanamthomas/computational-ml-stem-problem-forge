@@ -7,7 +7,7 @@ DGP.
 | What was tried | How it failed | Diagnostic | Correction | Locked by | What remains unknown |
 | --- | --- | --- | --- | --- | --- |
 | Naive KFold on entity-intercept rows with entity dummies | CV accuracy far above GroupKFold | Entities in train ∩ test | GroupKFold; name the deployment unit | `problems/ml/entity_group_leakage` | Closed-set vs new-entity deployment |
-| Inner `GridSearchCV.best_score_` as test accuracy | Optimistic relative to nested outer CV | Inner − nested > 0 | Nested CV; C is not a score | `problems/ml/nested_cv_optimism` | Other grids and scores |
+| Inner `GridSearchCV.best_score_` as test accuracy | Optimistic relative to nested outer CV. The two optimism magnitudes need not match because fold construction differs; both must stay positive. | Inner − nested > 0 on each path; selected C ≠ inner accuracy | Nested CV; C is not a score | `problems/ml/nested_cv_optimism` | Other grids and scores |
 | Accuracy at 2% prevalence | High accuracy, poor recall / PR-AUC | Majority identity | Report recall, PR-AUC, costs | `problems/ml/imbalance_metrics_threshold` | Application cost ratios |
 | Higher AUC as ‘better model’ | ECE moves the other way | Reliability bins | Report both functionals | `problems/ml/calibration_vs_discrimination` | Loss that would select A or B |
 | `log(sum(exp(x)))` on large x | `+inf` | Non-finite naive value | Max-subtraction log-sum-exp | `problems/numerical/logsumexp_stability` | float32 GPU kernels |

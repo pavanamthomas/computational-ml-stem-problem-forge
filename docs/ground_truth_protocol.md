@@ -21,6 +21,17 @@ as GT1. Examples in this corpus:
 
 If GT2 can be obtained by copying GT1 into another key, it is not GT2.
 
+A hyperparameter identity is a valid GT2 only if it cannot be confused
+with the primary score. Regularisation `C` can lie in `(0, 1)`. The
+check is therefore "C is in the declared grid and C is not the inner
+accuracy", not "C lies outside [0, 1]".
+
+GT1 magnitudes from two implementations may differ when fold construction
+differs. Sign and protocol (inner score vs nested outer score) can still
+be the same object. An absolute tolerance then bounds a known
+implementation discrepancy; it is not a claim that the two numbers are
+interchangeable population estimates.
+
 ## GT3 — independent check
 
 A different implementation or derivation. Different splitter, different

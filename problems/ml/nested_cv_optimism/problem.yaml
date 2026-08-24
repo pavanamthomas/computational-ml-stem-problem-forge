@@ -16,8 +16,11 @@ problem_statement: >
   on the same rows that were used to choose the hyperparameter, is an optimistic
   estimate of performance on new rows. Nested outer CV is the comparator.
   GT1 is optimism = inner_best_score - nested_outer_mean, which is positive
-  on this DGP. GT2 records the selected hyperparameter as an identity, not as
-  a performance number. GT3 is a nested loop written without GridSearchCV.best_score_.
+  on this DGP. The two implementations need not share a numerical magnitude:
+  GridSearchCV uses shuffled StratifiedKFold; the verifier uses a handwritten
+  round-robin of label-stratified indices. Both must be strictly positive.
+  GT2 records that the selected C is a grid element and is not the inner
+  accuracy number. GT3 is a nested loop written without GridSearchCV.best_score_.
 inputs:
   n: 80
   p: 40
@@ -50,7 +53,7 @@ ground_truth_units:
     kind: numerical
   - unit_id: GT2
     name: selected_hyperparameter_identity
-    description: The selected C is an element of the grid. It is not in [0, 1] as if it were accuracy, and it is not treated as a performance estimate.
+    description: The selected C is an element of the grid, differs from the inner accuracy, and is not treated as a performance estimate. C=0.02 and C=0.1 lie in (0,1); membership in the grid plus inequality with inner_best is the identity, not "C is outside [0,1]".
     kind: invariant
   - unit_id: GT3
     name: independent_nested_loop
@@ -62,7 +65,7 @@ validation_strategy: >
 tolerance_policy:
   kind: absolute
   abs: 0.10
-  notes: Inner GridSearchCV and the handwritten nested loop differ in fold construction. Both must show positive optimism; the gap between those two optimism numbers is not a population parameter.
+  notes: Inner GridSearchCV and the handwritten nested loop differ in fold construction, so the two optimism numbers are not the same estimand realisation. Both must be strictly positive. The absolute gap between those two optimism numbers is a fold-construction discrepancy, not a population parameter.
 failure_modes:
   - Publishing GridSearchCV.best_score_ as test accuracy.
   - Scaling X on the full matrix before CV.

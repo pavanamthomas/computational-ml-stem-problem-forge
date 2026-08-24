@@ -84,18 +84,22 @@ def verify(seed: int = 2026) -> dict[str, object]:
         outer_scores.append(_fit_acc(X[tr], y[tr], X[te], y[te], C_hat))
     nested = float(np.mean(outer_scores))
     optimism = float(inner_best - nested)
-    c_not_score = chosen_all in C_GRID and not (0.49 <= chosen_all <= 0.51)
-    gt2_passed = bool(c_not_score and chosen_all in C_GRID)
+    c_in_grid = chosen_all in C_GRID
+    c_is_not_the_score = abs(float(chosen_all) - inner_best) > 1e-12
+    inner_is_accuracy = 0.0 <= inner_best <= 1.0
+    gt2_passed = bool(c_in_grid and c_is_not_the_score and inner_is_accuracy)
     gt3_passed = optimism >= MIN_OPTIMISM
     return {
         "gt1": optimism,
         "gt2": {
             "passed": gt2_passed,
             "detail": (
-                f"selected C={chosen_all} is a grid element, not an accuracy "
-                f"(inner_best={inner_best:.3f})"
+                f"selected C={chosen_all} is a grid element, not the inner accuracy "
+                f"{inner_best:.3f}"
             ),
             "selected_C": chosen_all,
+            "inner_best_is_accuracy": inner_is_accuracy,
+            "C_differs_from_inner_score": c_is_not_the_score,
         },
         "gt3": {
             "passed": bool(gt3_passed),
