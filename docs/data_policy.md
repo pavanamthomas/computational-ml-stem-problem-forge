@@ -1,7 +1,6 @@
 # Data policy
 
-This repository is a computational laboratory. It does not ship observational
-microdata, survey extracts, or proprietary files.
+No observational extracts. Each problem generates its own sample from a stated DGP so a copied solver can be caught by a different object.
 
 ## What is used
 
@@ -19,9 +18,7 @@ population, a clinic, a trading book, or a deployed model.
 
 ## Regeneration
 
-Figures and tables under `outputs/` are disposable. They are written by
-`python scripts/run_all.py` and are ignored by git except for `.gitkeep`
-placeholders. A clean clone plus the commands in the README regenerates them.
+Problem-run artifacts under `outputs/` are disposable; `problemforge validate all` and pytest are the checks that matter.
 
 ## Third-party code
 

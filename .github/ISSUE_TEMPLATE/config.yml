@@ -1,1 +1,5 @@
 blank_issues_enabled: true
+contact_links:
+  - name: Ground-truth protocol
+    url: https://github.com/pavanamthomas/computational-ml-stem-problem-forge/blob/main/docs/ground_truth_protocol.md
+    about: Independence rules for GT2/GT3 before opening a verifier gap.

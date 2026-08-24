@@ -9,11 +9,10 @@ license: MIT
 repository-code: https://github.com/pavanamthomas/computational-ml-stem-problem-forge
 url: https://github.com/pavanamthomas/computational-ml-stem-problem-forge
 abstract: >
-  A laboratory for original computationally intensive ML, statistical, and STEM
-  problems with unambiguous formalization, Python reference solutions,
-  independent verification, detection of subtly wrong but numerically
-  plausible answers, reproducible ground truth, and AI-generated candidate
-  solution audit.
+  Twelve computationally intensive ML, statistical, and STEM problems
+  with a Python reference, an independent verifier, and at least one
+  numerically plausible wrong answer. Copying the reference module is
+  not verification.
 keywords:
   - machine learning
   - ground truth
