@@ -6,24 +6,18 @@ Twelve computationally intensive ML, statistical, and STEM problems.
 Each one has an unambiguous formalization, a Python reference, an independent
 verifier, and at least one numerically plausible wrong answer.
 
-Not a product, not a question bank, and not a claim of empirical discovery.
+A reference solution is not accepted merely because it runs. Each problem
+states an object, a second calculation of a different invariant, and a
+third code path. Copying the reference module is not verification.
 
-Dr. Pavanam Thomas · [pavanamthomas](https://github.com/pavanamthomas) · thomaspavanam@gmail.com
-
-The distinctive claim is independent verification: a reference solution is not accepted merely because it runs. Each problem states an object, a second calculation of a different invariant, and a third code path. Copying the reference module is not verification.
-
-## Research question
-
-When a candidate answer is numerically plausible, what independent object would still detect that it is wrong?
-
-Start here:
-
-1. [`FLAGSHIP_CASE_STUDY.md`](FLAGSHIP_CASE_STUDY.md) — entity-intercept leakage from formulation through an incorrect candidate.
-2. [`problems/ml/entity_group_leakage/`](problems/ml/entity_group_leakage/) and [`problems/ml/nested_cv_optimism/`](problems/ml/nested_cv_optimism/) — laboratories with three ground-truth units each.
-3. [`problems/adversarial/`](problems/adversarial/) — a leaked AUC that looks like 0.90, and an audit that names the earliest protocol failure.
-4. [`docs/ground_truth_protocol.md`](docs/ground_truth_protocol.md) and [`docs/adversarial_failure_taxonomy.md`](docs/adversarial_failure_taxonomy.md).
-5. [`src/problemforge/`](src/problemforge/) — path-based registry, schema, runner, audit. Twelve problems are complete.
-6. [`tests/`](tests/) — seed regeneration, schema, independence of verifier files, deliberate-failure detection, tolerance boundaries.
+Entity-intercept leakage from formulation through an incorrect candidate:
+[`FLAGSHIP_CASE_STUDY.md`](FLAGSHIP_CASE_STUDY.md). Two of the heavier
+laboratories (three ground-truth units each) are
+[`problems/ml/entity_group_leakage/`](problems/ml/entity_group_leakage/)
+and [`problems/ml/nested_cv_optimism/`](problems/ml/nested_cv_optimism/).
+Adversarial cases under [`problems/adversarial/`](problems/adversarial/):
+a leaked AUC that looks like 0.90, and an audit that names the earliest
+protocol failure. Protocol: [`docs/ground_truth_protocol.md`](docs/ground_truth_protocol.md).
 
 ```bash
 python -m pip install -e .
@@ -32,19 +26,35 @@ python scripts/run_all.py
 python -m problemforge list
 ```
 
-Python 3.11 or newer.
+Python 3.11+. Path-based registry: adding
+`problems/<domain>/<id>/problem.yaml` is enough. No hand-maintained index.
+Twelve problems are complete.
 
 ## Design
 
-- **Three ground-truth units, not one number.** GT1 is the primary object. GT2 is an invariant that is a different computation (split occupancy, majority-classifier identities, translation of log-sum-exp, Gram condition number, Monte Carlo SE). GT3 is a different code path. Copying the reference module is not verification.
-- **Tolerance is a named policy.** Coverage is judged by Monte Carlo SE, not `phat == 0.95`. KKT is a residual, not solver status. Boundaries are tested just inside and just outside.
-- **Leakage has sentinels that do not reuse the primary metric.** Entity overlap counts. Source timestamps. Feature permutation while labels stay fixed.
-- **Audit reports the earliest substantive failure.** A random split on grouped data is a split failure even if the quoted score is also inner CV.
-- **The registry is path-based.** Adding `problems/<domain>/<id>/problem.yaml` is enough. No hand-maintained index.
+GT1 is the primary object. GT2 is an invariant that is a different
+computation (split occupancy, majority-classifier identities, translation
+of log-sum-exp, Gram condition number, Monte Carlo SE). GT3 is a different
+code path.
 
-## Failure cases
+Tolerance is a named policy. Coverage is judged by Monte Carlo SE, not
+`phat == 0.95`. KKT is a residual, not solver status. Boundaries are
+tested just inside and just outside.
 
-These are required to keep failing in the documented way:
+Leakage has sentinels that do not reuse the primary metric. Entity overlap
+counts. Source timestamps. Feature permutation while labels stay fixed.
+
+Audit reports the earliest substantive failure. A random split on grouped
+data is a split failure even if the quoted score is also inner CV.
+
+`independent_verifier.py` is imported from a qualified path so twelve files
+named `reference_solution.py` do not collide. Repo-level tests assert that
+the two source files are not identical and that a deliberately broken
+reference fails invariants. SciPy log-sum-exp, Mann–Whitney AUC, analytic
+cluster-robust variance, NNLS KKT multipliers, and SVD least squares
+appear as GT3 paths.
+
+## Required to keep failing
 
 - Naive KFold on an entity-intercept DGP (`entity_group_leakage`).
 - Inner-CV best score as generalisation (`nested_cv_optimism`).
@@ -54,56 +64,21 @@ These are required to keep failing in the documented way:
 - `(X'X)^{-1}X'y` on a Hilbert-like design (`ill_conditioned_normal_equations`).
 - Naive `log(sum(exp(x)))` overflow (`logsumexp_stability`).
 
-Locked by per-problem tests and `docs/failures_and_corrections.md`.
+Locked by per-problem tests and
+[`docs/failures_and_corrections.md`](docs/failures_and_corrections.md).
+Seed regeneration, schema, independence of verifier files,
+deliberate-failure detection, tolerance boundaries: `tests/`.
 
-## Independent verification
-
-Every problem has `independent_verifier.py` imported from a qualified path so
-that twelve files named `reference_solution.py` do not collide. Repo-level
-tests assert that the two source files are not identical and that a
-deliberately broken reference fails invariants. SciPy log-sum-exp, Mann–Whitney
-AUC, analytic cluster-robust variance, NNLS KKT multipliers, and SVD least
-squares appear as GT3 paths.
-
-## Reproducibility
+Default seed `2026`. Figures and `outputs/tables/run_summary.csv` are
+regenerable. There is no observational dataset.
 
 ```bash
-python -m pip install -e .
-python -m pytest
-python scripts/run_all.py
 python -m problemforge validate all
 python -m problemforge run entity_group_leakage
 python -m problemforge audit ai_nested_cv_audit
 ```
 
-Default seed `2026`. Figures and `outputs/tables/run_summary.csv` are
-regenerable. Provenance: [`docs/data_policy.md`](docs/data_policy.md),
-[`docs/reproducibility.md`](docs/reproducibility.md).
-
-There is no observational dataset. Every draw is generated in code.
-
-## Known limitations
-
-- The twelve DGPs are stylised. They check procedures. They are not models of
-  a labour market, a clinic, or a trading book.
-- Candidate audit reads declared protocol YAML. It does not parse arbitrary
-  Python.
-- Nested-CV optimism is shown for accuracy on one grid. It is not a universal
-  constant.
-- No result here is a causal finding. Predictive metrics are not identifying
-  assumptions.
-- Passing CI means the laboratory still runs. It is not a warranty for an
-  applied study.
-
-## Remaining corpus bounds
-
-GT2 must remain a different computation from GT1; an assignment `gt2 = gt1`
-would make the independence tests fail. Nested-CV optimism is shown for
-accuracy on one grid, not for log-loss. The QP laboratory is inequality-only.
-Candidate audit reads protocol YAML and does not parse arbitrary Python.
-See `ROADMAP.md`.
-
-## Corpus (12 problems)
+## Corpus
 
 | id | difficulty | object |
 | --- | --- | --- |
@@ -120,25 +95,14 @@ See `ROADMAP.md`.
 | `stats/bootstrap_dependence_trap` | L4 | iid vs cluster bootstrap |
 | `numerical/ill_conditioned_normal_equations` | ADVERSARIAL | Gram inverse vs QR |
 
-## Repository structure
+## Limits
 
-```text
-computational-ml-stem-problem-forge/
-├── FLAGSHIP_CASE_STUDY.md
-├── src/problemforge/
-├── problems/<domain>/<id>/
-├── docs/
-├── scripts/run_all.py
-├── tests/
-└── .github/workflows/ci.yml
-```
+The twelve DGPs are stylised. They check procedures. They are not models of
+a labour market, a clinic, or a trading book. Candidate audit reads declared
+protocol YAML; it does not parse arbitrary Python. Nested-CV optimism is
+shown for accuracy on one grid, not for log-loss. The QP laboratory is
+inequality-only. Passing CI means the laboratory still runs. GT2 must
+remain a different computation from GT1; `gt2 = gt1` would make the
+independence tests fail. [`ROADMAP.md`](ROADMAP.md).
 
-## Related repositories
-
-- [statistical-reasoning-validation](https://github.com/pavanamthomas/statistical-reasoning-validation) — probability identities and inferential mistakes.
-- [econometrics-causal-inference-lab](https://github.com/pavanamthomas/econometrics-causal-inference-lab) — estimands when the question is causal.
-- [ai-response-evaluation-benchmarks](https://github.com/pavanamthomas/ai-response-evaluation-benchmarks) — structured review of quantitative arguments.
-
-## Citation
-
-See [`CITATION.cff`](CITATION.cff). Licence: MIT, Copyright 2026 Dr. Pavanam Thomas.
+Pavanam Thomas
