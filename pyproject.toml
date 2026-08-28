@@ -38,8 +38,10 @@ dependencies = [
     "matplotlib>=3.8",
     "pyyaml>=6.0",
     "pydantic>=2.5",
-    "pytest>=7.4",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
 
 [project.urls]
 Homepage = "https://github.com/pavanamthomas/computational-ml-stem-problem-forge"
